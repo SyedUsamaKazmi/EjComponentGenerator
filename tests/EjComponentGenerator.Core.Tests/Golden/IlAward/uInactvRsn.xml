@@ -1,0 +1,11 @@
+<!-- *** All non-standard cache file definitions must specify in the CacheSement element all fields that must be returned. *** -->
+<!-- *** All key fields in a CacheSegment node must have a (key) attribute.                                                *** -->
+
+<uInactvRsn cachetableid="100119" root-unit-type="0">
+  <LoadProc name="dbo.x_uCodeSelCacheTableRevNoCat" database="Justice"/>
+  <CacheBody>
+    <CacheSegment type="CodeData" name="uInactvRsn"/>
+    <CacheSegment type="NodeData" name="uInactvRsn"/>
+  </CacheBody>
+  <CodeTableConfig rightid="7619" startnodeid="2" codemaintcatkey="CMDISP" display-name="Inactive Reason" description="Inactive Reason" HelpContext="" />
+</uInactvRsn>

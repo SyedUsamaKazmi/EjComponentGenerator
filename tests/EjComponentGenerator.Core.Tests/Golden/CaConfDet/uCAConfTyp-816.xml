@@ -1,0 +1,11 @@
+<!-- *** All non-standard cache file definitions must specify in the CacheSement element all fields that must be returned. *** -->
+<!-- *** All key fields in a CacheSegment node must have a (key) attribute.                                                *** -->
+
+<uCAConfTyp cachetableid="816" root-unit-type="0">
+  <LoadProc name="dbo.x_uCodeSelCacheTableRevNoCat" database="Justice"/>
+  <CacheBody>
+    <CacheSegment type="CodeData" name="uCAConfTyp"/>
+    <CacheSegment type="NodeData" name="uCAConfTyp"/>
+  </CacheBody>
+  <CodeTableConfig rightid="7627" startnodeid="2" codemaintcatkey="CMDISP" display-name="Confinement Types" description="The types of confinement recorded for a sentence." HelpContext="CM;10316" />
+</uCAConfTyp>

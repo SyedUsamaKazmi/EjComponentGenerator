@@ -1,0 +1,67 @@
+<tyl:screen xmlns:tyl="http://www.tsgweb.com">
+
+  <tyl:section id="NCCONF" name="NCCONF">
+    <script language="VBScript" src="/CustomExtensions/Dispositions/Scripts/Components/NC/Sentence/Confinement.vbs"></script>
+
+    <table cellSpacing="0" cellPadding="0" style="width:100%;table-layout:fixed;padding-bottom:10px" border="0">
+      <col style="width:140px;text-align:right" />
+      <col style="width:*;text-align:left" />
+      <tr class="ssListHeader" style="height:20px">
+        <td class="ssListTitle" colspan="2" style="text-align:left">Term</td>
+      </tr>
+      <tr style="padding-top:2px">
+        <td class="ssLabel">Status</td>
+        <td>
+          <tyl:combo id="cboNCCONFStatus" errortag="cboNCCONFStatus" tabindex="1" required="true" errorlabel="NC Confinement - Status" style="width:160px" onvalidationcomplete="VBScript: Call SaveComponentValueDataToXML(me)">
+            <tyl:cachefilter Namespace="Justice" Tablename="uSentStat" />
+          </tyl:combo>
+        </td>
+      </tr>
+      <tr style="padding-top:2px">
+        <td class="ssLabel">Type</td>
+        <td>
+          <tyl:combo id="cboNCCONFType" errortag="cboNCCONFType" tabindex="2" required="false" errorlabel="NC Confinement - Type" style="width:160px" onvalidationcomplete="VBScript: Call SaveComponentValueDataToXML(me)">
+            <tyl:option value="1" code="1" descr="Case" />
+            <tyl:option value="2" code="2" descr="Count" />
+          </tyl:combo>
+        </td>
+      </tr>
+      <tr style="padding-top:2px">
+        <td class="ssLabel">Minimum</td>
+        <td>
+          <tyl:maskededit id="mskNCCONFMinYears" errortag="mskNCCONFMinYears" tabindex="3" required="false" errorlabel="NC Confinement - Minimum Years" mask="integer" minvalue="0" maxlength="3" title="Years" style="width:27px" onvalidationcomplete="VBScript: Call SaveComponentValueDataToXML(me)" />
+          <tyl:maskededit id="mskNCCONFMinMonths" errortag="mskNCCONFMinMonths" tabindex="4" required="false" errorlabel="NC Confinement - Minimum Months" mask="integer" minvalue="0" maxlength="3" title="Months" style="width:27px" onvalidationcomplete="VBScript: Call SaveComponentValueDataToXML(me)" />
+          <tyl:maskededit id="mskNCCONFMinDays" errortag="mskNCCONFMinDays" tabindex="5" required="false" errorlabel="NC Confinement - Minimum Days" mask="integer" minvalue="0" maxlength="3" title="Days" style="width:27px" onvalidationcomplete="VBScript: Call SaveComponentValueDataToXML(me)" />
+        </td>
+      </tr>
+      <tr style="padding-top:2px">
+        <td colspan="2" style="padding-left:5px">
+          <input type="checkbox" class="WithLabel" id="chkNCCONFStayed" errortag="chkNCCONFStayed" tabindex="6" required="false" errorlabel="NC Confinement - Stayed" style="width:160px" onvalidationcomplete="VBScript: Call SaveComponentValueDataToXML(me)" />
+          <label for="chkNCCONFStayed" class="ssLabel">Stayed</label>
+        </td>
+      </tr>
+    </table>
+
+    <table cellSpacing="0" cellPadding="0" style="width:100%;table-layout:fixed;padding-bottom:10px" border="0">
+      <col style="width:140px;text-align:right" />
+      <col style="width:*;text-align:left" />
+      <tr class="ssListHeader" style="height:20px">
+        <td class="ssListTitle" colspan="2" style="text-align:left">Dates</td>
+      </tr>
+      <tr style="padding-top:2px">
+        <td class="ssLabel">Start Date</td>
+        <td>
+          <tyl:datebox id="dbxNCCONFStart" errortag="dbxNCCONFStart" tabindex="7" required="false" errorlabel="NC Confinement - Start Date" style="width:100px" onvalidationcomplete="VBScript: Call SaveComponentValueDataToXML(me)" />
+        </td>
+      </tr>
+      <tr style="padding-top:2px">
+        <td class="ssLabel">Comment</td>
+        <td>
+          <tyl:textbox id="txtNCCONFComment" errortag="txtNCCONFComment" tabindex="8" required="false" errorlabel="NC Confinement - Comment" multiline="true" rows="3" maxlength="8000" style="width:160px" onvalidationcomplete="VBScript: Call SaveComponentValueDataToXML(me)" />
+        </td>
+      </tr>
+    </table>
+
+  </tyl:section>
+
+</tyl:screen>

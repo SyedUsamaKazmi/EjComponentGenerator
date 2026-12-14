@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<package name="{{ ej_number }}" version="1.0" xmlns:atlas="atlas">
+  <atlas:odyver maximum="{{ max_blocked_version }}">
+    <error code="-1" text="This package cannot be installed on environments running Odyssey versions prior to {{ min_required_version }}." />
+  </atlas:odyver>
+</package>

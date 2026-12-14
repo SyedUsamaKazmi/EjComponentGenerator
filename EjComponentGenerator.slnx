@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EjComponentGenerator.Core/EjComponentGenerator.Core.csproj" />
+    <Project Path="src/EjComponentGenerator.Web/EjComponentGenerator.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EjComponentGenerator.Core.Tests/EjComponentGenerator.Core.Tests.csproj" />
+  </Folder>
+</Solution>

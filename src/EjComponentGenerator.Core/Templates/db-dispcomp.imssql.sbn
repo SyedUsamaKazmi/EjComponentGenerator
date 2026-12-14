@@ -1,0 +1,5 @@
+  <!--Disposition components-->
+  <atlas:dispcomp desc="{{ desc }}" sbdocname="{{ screen_path }}" sbdataentrynum="{{ code }}" istermcomponent="{{ is_term }}" sortorder="{{ sort_order }}" onloadrequired="{{ on_load_required }}" validationrequired="{{ validation_required }}">    
+{{ for category in case_categories }}    <casecat key="{{ category.key }}" dispcomponentid="{{ category.guid }}" />
+{{ end }}{{ for field in fields }}    <dispcompext fieldname="{{ field.name }}"{{ field.cache_attributes }} hasusercode="{{ field.has_user_code }}" />
+{{ end }}  </atlas:dispcomp>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package name="{{ package_name }}" version="1.0.0.0" xmlns:atlas="atlas">
+ 
+  <!--Right definitions-->
+{{ for table in tables }}  <atlas:right id="{{ table.right_id }}" typeid="{{ table.right_type_id }}" groupid="{{ table.right_group_id }}" productid="2" groupdesc="{{ table.group_desc }}" grouphelpdesc="{{ table.group_help_desc }}" deniable="0" inheritgrant="1" inheritdeny="0" recommendation="End User" />
+{{ end }}
+  <!--Code cache entities-->
+{{ for table in tables }}  <atlas:cachetable database="Justice" cachetableid="{{ table.cache_table_id }}" desc="{{ table.display_name }}" revisiondesc="{{ table.display_name }}" />
+{{ end }}

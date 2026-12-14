@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package name="{{ package_name }}" version="1.0.0.0" priority="32000" xmlns:com="com" xmlns:gac="gac" xmlns:iis="iis" xmlns:atlas="atlas">
+
+  <!--Site configuration-->
+  <asset source="UserCodes\cds-system.xml" target="\CustomExtensions\Binary\Site Configuration\CaseManagement\CacheDefinitions\CustomJustice\cds-system.xml" name="{{ config_name }}.cds-system" version="1.0.0.0" />
+  <atlas:dirfixup>
+{{ for table in code_tables }}    <asset source="UserCodes\{{ table.file_name }}" target="\CustomExtensions\Binary\Site Configuration\CaseManagement\CacheDefinitions\CustomJustice\{{ table.file_name }}" name="{{ table.name }}" version="1.0.0.0" />
+{{ end }}  </atlas:dirfixup>
+  
+  <!--Configurable Integration Publishing configuration-->
+  <atlas:cipconfig>
+    <asset source="XML\{{ ixml_source }}" target="\CustomExtensions\Binary\Site Configuration\CaseManagement\Integrations\OutgoingTransforms\{{ ixml_source }}" name="{{ ixml_asset }}" version="1.0.0.0" />
+  </atlas:cipconfig>
+  <!--Web files-->
+  <asset source="ScreenBuilder\{{ file_stem }}.xml" target="\CustomExtensions\Webs\Dispositions\ScreenBuilder\Components\{{ state_code }}\{{ kind }}\{{ file_stem }}.xml" name="{{ file_stem }}" version="1.0.0.0" />
+  <asset source="Scripts\{{ file_stem }}.vbs" target="\CustomExtensions\Webs\Dispositions\Scripts\Components\{{ state_code }}\{{ kind }}\{{ file_stem }}.vbs" name="{{ file_stem }}.vbs" version="1.0.0.0" />
+  <asset source="XML\{{ display_xsl }}" target="\CustomExtensions\Webs\Dispositions\XSL\{{ display_xsl }}" name="{{ display_xsl }}" version="1.0.0.0" />  
+</package>

@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package name="Tyler.Meridian.ILAWD.DispositionConfig-DB" version="1.0.0.0" xmlns:atlas="atlas">
+ 
+  <!--Right definitions-->
+  <atlas:right id="7619" typeid="45" groupid="4209" productid="2" groupdesc="Maintain Inactive Reason" grouphelpdesc="The ability to Add, View, Modify and Obsolete Inactive Reason codes." deniable="0" inheritgrant="1" inheritdeny="0" recommendation="End User" />
+
+  <!--Code cache entities-->
+  <atlas:cachetable database="Justice" cachetableid="100119" desc="Inactive Reason" revisiondesc="Inactive Reason" />
+
+  <!--Script definitions-->
+  <atlas:script id="B4547FB7-66F1-4E3B-A207-B65B6266AD7B" type="CS" shortdesc="IL Civil Form Tokens Script" desc="Renders the values for the IL Civil Form Tokens">
+    <asset source="Tyler.Odyssey.ILAWDFormTokens.Script.vbs" copy="false" name="Tyler.Odyssey.ILAWDFormTokens.Script" version="1.0.0.0" />
+  </atlas:script>
+
+  <!--Token definitions-->
+  <atlas:token id="8A8F007A-328E-4D36-9A2E-7CD3C7FC25A1" word="ILJAwardedTo" name="IL Judgment - Awarded To" desc="The party, or parties, that are entered on the IL Judgment Component in the Awarded To field." clientscriptid="B4547FB7-66F1-4E3B-A207-B65B6266AD7B" basemask="8193" scriptparm="2,sbxILAWDAwardedTo" tokencats="1055" mergecats="2,4,6">
+    <helptext>The party, or parties, that are entered on the IL Judgment Component in the Awarded To field. If more than one party is selected in the Awarded To multi picker then the names will be separated with a comma and a space. &lt;Name1&gt;, &lt;Name2&gt;, &lt;Name3&gt;  Example: Jim Edwards, Sally Frank, Jill Templeton.</helptext>
+  </atlas:token>
+  <atlas:token id="5A457D67-45A6-4E1B-8A2A-9E6BCBE4D63C" word="ILJAwardedAgainst" name="IL Judgment - Awarded Against" desc="The party, or parties, that are entered on the IL Judgment Component in the Awarded Against field." clientscriptid="B4547FB7-66F1-4E3B-A207-B65B6266AD7B" basemask="8193" scriptparm="2,sbxILAWDAwardedAgainst" tokencats="1055" mergecats="2,4,6">
+    <helptext>The party, or parties, that are entered on the IL Judgment Component in the Awarded Against field on the IL Judgment Component. If more than one party is selected in the Awarded Against multi picker then the names will be separated with a comma and a space. &lt;Name1&gt;, &lt;Name2&gt;, &lt;Name3&gt;  Example: Jim Edwards, Sally Frank, Jill Templeton.</helptext>
+  </atlas:token>
+  <atlas:token id="D5004959-E32B-4668-B43E-F88E706317F2" word="ILJAmount" name="IL Judgment - Amount" desc="Displays the amount that is entered on the IL Judgment Component in the Amount field on the IL Judgment Component." clientscriptid="B4547FB7-66F1-4E3B-A207-B65B6266AD7B" basemask="8193" scriptparm="1,mskILAWDAmount" tokencats="1055" mergecats="2,4,6">
+    <helptext>Displays the amount that is entered on the IL Judgment Component in the Amount field on the IL Judgment Component.</helptext>
+  </atlas:token>
+  <atlas:token id="AB787B07-7F89-4942-8AD0-0BB0F38D951A" word="ILJAdditional" name="IL Judgment - Additional" desc="Displays the text that is entered on the IL Judgment Component in the Additional field on the IL Judgment Component." clientscriptid="B4547FB7-66F1-4E3B-A207-B65B6266AD7B" basemask="8193" scriptparm="0,txtILAWDAdditionals" tokencats="1055" mergecats="2,4,6">
+    <helptext>Displays the text that is entered on the IL Judgment Component in the Additional field on the IL Judgment Component.</helptext>
+  </atlas:token>
+  <atlas:token id="046BCBCB-0691-4034-AFB6-D775950A06E3" word="ILJReleaseBook" name="IL Judgment - Release Book" desc="Displays the text that is entered on the IL Judgment Component in the Release Book field on the IL Judgment Component." clientscriptid="B4547FB7-66F1-4E3B-A207-B65B6266AD7B" basemask="8193" scriptparm="0,mskILAWDReleaseBook" tokencats="1055" mergecats="2,4,6">
+    <helptext>Displays the text that is entered on the IL Judgment Component in the Release Book field on the IL Judgment Component.</helptext>
+  </atlas:token>
+  <atlas:token id="2A3E5585-604E-4A2C-9F98-50469056B98C" word="ILJPage" name="IL Judgment - Page" desc="Displays the text that is entered on the IL Judgment Component in the Page field on the IL Judgment Component." clientscriptid="B4547FB7-66F1-4E3B-A207-B65B6266AD7B" basemask="8193" scriptparm="0,mskILAWDPage" tokencats="1055" mergecats="2,4,6">
+    <helptext>Displays the text that is entered on the IL Judgment Component in the Page field on the IL Judgment Component.</helptext>
+  </atlas:token>
+  <atlas:token id="C2F31699-D84F-47FD-9DE9-E482B3E0029D" word="ILJDateVacated" name="IL Judgment - Date Vacated" desc="Displays the date that is entered on the IL Judgment Component in the Date Vacated field on the IL Judgment Component." clientscriptid="B4547FB7-66F1-4E3B-A207-B65B6266AD7B" basemask="8193" scriptparm="0,dbILAWDDateVacated" tokencats="1055" mergecats="2,4,6">
+    <helptext>Displays the date that is entered on the IL Judgment Component in the Date Vacated field on the IL Judgment Component.</helptext>
+  </atlas:token>
+  <atlas:token id="A61FB891-DEAE-48FA-86D4-3D0EAF7793CE" word="ILJDateReleased" name="IL Judgment - Date Released" desc="Displays the date that is entered on the IL Judgment Component in the Date Released field on the IL Judgment Component." clientscriptid="B4547FB7-66F1-4E3B-A207-B65B6266AD7B" basemask="8193" scriptparm="0,dbILAWDDateReleased" tokencats="1055" mergecats="2,4,6">
+    <helptext>Displays the date that is entered on the IL Judgment Component in the Date Released field on the IL Judgment Component.</helptext>
+  </atlas:token>
+  <atlas:token id="ADF424CB-98A2-4A39-9930-3853E3ADA33E" word="ILJEntered" name="IL Judgment - Entered" desc="Displays the date that is entered on the IL Judgment Component in the Entered field on the IL Judgment Component." clientscriptid="B4547FB7-66F1-4E3B-A207-B65B6266AD7B" basemask="8193" scriptparm="0,dbILAWDDateEntered" tokencats="1055" mergecats="2,4,6">
+    <helptext>Displays the date that is entered on the IL Judgment Component in the Entered field on the IL Judgment Component.</helptext>
+  </atlas:token>
+  <atlas:token id="695AB23A-E113-4938-9DE9-20A28F4262AB" word="ILJDocketed" name="IL Judgment - Start Date" desc="Displays the date that is entered on the IL Judgment Component in the Start Date field on the IL Judgment Component." clientscriptid="B4547FB7-66F1-4E3B-A207-B65B6266AD7B" basemask="8193" scriptparm="0,dbILAWDDateDocketed" tokencats="1055" mergecats="2,4,6">
+    <helptext>Displays the date that is entered on the IL Judgment Component in the Start Date field on the IL Judgment Component.</helptext>
+  </atlas:token>
+  <atlas:token id="9F0570B6-7CD5-4EC3-BA08-7B02BA4ABAB3" word="ILJExpires" name="IL Judgment - Termination Date" desc="Displays the date that is entered on the IL Judgment Component in the Termination Date field on the IL Judgment Component." clientscriptid="B4547FB7-66F1-4E3B-A207-B65B6266AD7B" basemask="8193" scriptparm="0,dbILAWDDateExpires" tokencats="1055" mergecats="2,4,6">
+    <helptext>Displays the date that is entered on the IL Judgment Component in the Termination Date field on the IL Judgment Component.</helptext>
+  </atlas:token>
+  <atlas:token id="BCC23473-EC50-4DEF-998A-63924C0B3127" word="ILJInactive" name="IL Judgment - Inactive" desc="Displays the date that is entered on the IL Judgment Component in the Inactive field on the IL Judgment Component." clientscriptid="B4547FB7-66F1-4E3B-A207-B65B6266AD7B" basemask="8193" scriptparm="0,dbILAWDDateInactive" tokencats="1055" mergecats="2,4,6">
+    <helptext>Displays the date that is entered on the IL Judgment Component in the Inactive field on the IL Judgment Component.</helptext>
+  </atlas:token>
+  <atlas:token id="7BF0AA84-FEDF-4FFA-A6E7-AFBC3F0056B2" word="ILJReason" name="IL Judgment - Reason" desc="Displays the reason that is entered on the IL Judgment Component in the Reason field on the IL Judgment Component." clientscriptid="B4547FB7-66F1-4E3B-A207-B65B6266AD7B" basemask="8193" scriptparm="4,cboILAWDInactiveReason" tokencats="1055" mergecats="2,4,6">
+    <helptext>Displays the reason that is entered on the IL Judgment Component in the Reason field on the IL Judgment Component.</helptext>
+  </atlas:token>
+  <atlas:token id="925D58DB-4C53-4A9E-B67F-755F2DD294BE" word="ILJSupportType" name="IL Judgment - Support Type" desc="Displays the support type that is entered on the IL Judgment Component in the Support Type field on the IL Judgment Component." clientscriptid="B4547FB7-66F1-4E3B-A207-B65B6266AD7B" basemask="8193" scriptparm="5,cboILAWDSupportType" tokencats="1055" mergecats="2,4,6">
+    <helptext>Displays the support type that is entered on the IL Judgment Component in the Support Type field on the IL Judgment Component.</helptext>
+  </atlas:token>
+  <atlas:token id="92071BE1-0A3F-41F9-98C8-CC7C74C0EB20" word="ILJFrequency" name="IL Judgment - Frequency" desc="Displays the frequency that is entered on the IL Judgment Component in the Frequency field on the IL Judgment Component." clientscriptid="B4547FB7-66F1-4E3B-A207-B65B6266AD7B" basemask="8193" scriptparm="6,cboILAWDFrequency" tokencats="1055" mergecats="2,4,6">
+    <helptext>Displays the frequency that is entered on the IL Judgment Component in the Frequency field on the IL Judgment Component.</helptext>
+  </atlas:token>
+  <atlas:token id="5D0089FA-12D5-4B78-9ED3-A2AD07F22130" word="ILJPropertySale" name="IL Judgment - Property Sale" desc="Displays the text that is entered on the IL Judgment Component in the Property Sale field on the IL Judgment Component." clientscriptid="B4547FB7-66F1-4E3B-A207-B65B6266AD7B" basemask="8193" scriptparm="0,mskILAWDPropertySale" tokencats="1055" mergecats="2,4,6">
+    <helptext>Displays the text that is entered on the IL Judgment Component in the Property Sale field on the IL Judgment Component.</helptext>
+  </atlas:token>
+  <atlas:token id="1D55F167-B082-434A-BC9A-BEDF36CB88A9" word="ILJPropertyType" name="IL Judgment - Property Type" desc="Displays the property type that is entered on the IL Judgment Component in the Property Type field on the IL Judgment Component." clientscriptid="B4547FB7-66F1-4E3B-A207-B65B6266AD7B" basemask="8193" scriptparm="3,cboILAWDPropertyType" tokencats="1055" mergecats="2,4,6">
+    <helptext>Displays the property type that is entered on the IL Judgment Component in the Property Type field on the IL Judgment Component.</helptext>
+  </atlas:token>
+
+  <!--Disposition components-->
+  <atlas:dispcomp desc="IL Civil Judgment Component" sbdocname="/CustomExtensions/Dispositions/ScreenBuilder/Components/IL/Judgment/IL_MonetaryAward.xml" sbdataentrynum="ILAWD" istermcomponent="0" sortorder="1" onloadrequired="true" validationrequired="true">    
+    <casecat key="CV" dispcomponentid="D35171E6-4A52-497E-BEE9-40B7D7A49E94" />
+    <casecat key="FAM" dispcomponentid="D9FD3B83-CB22-4E9B-8852-4020C70281EE" />
+    <casecat key="PR" dispcomponentid="0BDFEBEC-893F-4171-A0E4-8617ABE96919" />
+    <dispcompext fieldname="sbxILAWDAwardedTo" hasusercode="false" />
+    <dispcompext fieldname="sbxILAWDAwardedAgainst" hasusercode="false" />
+    <dispcompext fieldname="mskILAWDAmount" hasusercode="false" />
+    <dispcompext fieldname="txtILAWDAdditionals" hasusercode="false" />
+    <dispcompext fieldname="mskILAWDReleaseBook" hasusercode="false" />
+    <dispcompext fieldname="mskILAWDPage" hasusercode="false" />
+    <dispcompext fieldname="dbILAWDDateVacated" hasusercode="false" />
+    <dispcompext fieldname="dbILAWDDateReleased" hasusercode="false" />
+    <dispcompext fieldname="dbILAWDDateEntered" hasusercode="false" />
+    <dispcompext fieldname="dbILAWDDateDocketed" hasusercode="false" />
+    <dispcompext fieldname="dbILAWDDateExpires" hasusercode="false" />
+    <dispcompext fieldname="dbILAWDDateInactive" hasusercode="false" />
+    <dispcompext fieldname="cboILAWDInactiveReason" cachetablenamespace="CustomJustice" cachetablename="uInactvRsn" hasusercode="true" />
+    <dispcompext fieldname="cboILAWDSupportType" cachetablenamespace="Justice" cachetablename="uSupport" hasusercode="true" />
+    <dispcompext fieldname="cboILAWDFrequency" cachetablenamespace="Operations" cachetablename="sTimeUnit" hasusercode="true" />
+    <dispcompext fieldname="mskILAWDPropertySale" hasusercode="false" />
+    <dispcompext fieldname="cboILAWDPropertyType" cachetablenamespace="Justice" cachetablename="uProperty" hasusercode="true" />
+    <dispcompext fieldname="dbILAWDAdminEndDate" hasusercode="false" />
+  </atlas:dispcomp>
+
+
+  <!--  BEGIN 2016 AUTOMATED MENU CONVERSION UPDATES  -->
+
+  <!--  Configure / Dispositions / Codes / Components / Illinois  -->
+
+  <unity:MenuGroup title="Illinois" id="76c9c8f3-7a77-422b-91c7-20fb8e523a10" group-id="f5b0553e-72f2-45e2-a970-c7316a2950ba" xmlns:unity="unity" />
+
+  <!--  Configure / Dispositions / Codes / Components / Illinois / Civil  -->
+
+  <unity:MenuGroup title="Civil" id="a1aa6f7b-90bb-4024-82ca-14d29dd1a8f7" group-id="76c9c8f3-7a77-422b-91c7-20fb8e523a10" xmlns:unity="unity" />
+
+  <!--  Configure / Dispositions / Codes / Components / Illinois / Civil / Inactive Reasons  -->
+
+  <unity:MenuItem title="Inactive Reasons" id="c323cdf8-a862-4a8e-887a-786ec49626cc" type="CodeEditor" description="Inactive Reason" group-id="a1aa6f7b-90bb-4024-82ca-14d29dd1a8f7" xmlns:unity="unity">
+    <Product id="2" active-document-name="CaseManager" custom-query-string="false" display-node-picker="true" right-check-type="ANY">
+      <Right id="7619" />
+      <Parameter name="Namespace" value="CustomJustice" />
+      <Parameter name="CacheTableID" value="100119" />
+    </Product>
+  </unity:MenuItem>
+
+  <!--  Configure / Dispositions / Codes / Components / Illinois / Civil / Property Types  -->
+
+  <unity:MenuLink id="78f35281-4097-4e86-b418-383f32bf7c29" item-id="11baeb88-1ac0-4ece-a551-d8c844b1663a" group-id="a1aa6f7b-90bb-4024-82ca-14d29dd1a8f7" xmlns:unity="unity" />
+
+  <!--  Configure / Dispositions / Codes / Components / Illinois / Civil / Support Types  -->
+
+  <unity:MenuLink id="bab3b5ce-4e72-4327-bf2d-f6be0485406b" item-id="01378c8d-23bf-435b-8bf6-7a6d697f7ad7" group-id="a1aa6f7b-90bb-4024-82ca-14d29dd1a8f7" xmlns:unity="unity" />
+
+</package>

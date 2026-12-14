@@ -1,0 +1,466 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "code": "ILAWD",
+    "displayName": "IL Civil Judgment Component",
+    "kind": "Judgment",
+    "stateCode": "IL",
+    "stateName": "Illinois",
+    "folderName": "ILAward",
+    "fileStem": "IL_MonetaryAward",
+    "packagePrefix": "Tyler.Meridian",
+    "packageBaseName": "ILAWD"
+  },
+  "caseCategories": [
+    {
+      "key": "CV",
+      "componentGuid": "D35171E6-4A52-497E-BEE9-40B7D7A49E94"
+    },
+    {
+      "key": "FAM",
+      "componentGuid": "D9FD3B83-CB22-4E9B-8852-4020C70281EE"
+    },
+    {
+      "key": "PR",
+      "componentGuid": "0BDFEBEC-893F-4171-A0E4-8617ABE96919"
+    }
+  ],
+  "packaging": {
+    "ixmlSourceFileName": "IL_MonetaryAwardComponent.xsl",
+    "ixmlAssetName": "ILAWD.xsl",
+    "isTermComponent": false,
+    "sortOrder": 1,
+    "onLoadRequired": true,
+    "validationRequired": true,
+    "ejNumber": "7058",
+    "consoleLabel": "IL Civil Judgment Component",
+    "consoleGroup": "Case Manager/Sentence & Judgment Components/IL",
+    "publishBatEndsWithNewline": false
+  },
+  "features": {
+    "publicAccess": true,
+    "cipTransform": true,
+    "roleWarningPre": true
+  },
+  "fields": [
+    {
+      "name": "AwardedTo",
+      "control": "PartyPicker"
+    },
+    {
+      "name": "AwardedAgainst",
+      "control": "PartyPicker"
+    },
+    {
+      "name": "Amount",
+      "control": "MaskedEdit",
+      "mask": {
+        "kind": "Currency",
+        "precision": 2
+      }
+    },
+    {
+      "name": "Additionals",
+      "control": "TextBox"
+    },
+    {
+      "name": "ReleaseBook",
+      "control": "TextBox",
+      "idPrefix": "msk"
+    },
+    {
+      "name": "Page",
+      "control": "TextBox",
+      "idPrefix": "msk"
+    },
+    {
+      "name": "DateVacated",
+      "control": "DateBox",
+      "idPrefix": "db"
+    },
+    {
+      "name": "DateReleased",
+      "control": "DateBox",
+      "idPrefix": "db"
+    },
+    {
+      "name": "DateEntered",
+      "control": "DateBox",
+      "idPrefix": "db"
+    },
+    {
+      "name": "DateDocketed",
+      "control": "DateBox",
+      "idPrefix": "db"
+    },
+    {
+      "name": "DateExpires",
+      "control": "DateBox",
+      "idPrefix": "db"
+    },
+    {
+      "name": "DateInactive",
+      "control": "DateBox",
+      "idPrefix": "db"
+    },
+    {
+      "name": "InactiveReason",
+      "control": "Combo",
+      "choice": {
+        "source": "ExistingCodeTable",
+        "cacheTable": "CustomJustice.uInactvRsn"
+      }
+    },
+    {
+      "name": "SupportType",
+      "control": "Combo",
+      "choice": {
+        "source": "ExistingCodeTable",
+        "cacheTable": "Justice.uSupport"
+      }
+    },
+    {
+      "name": "Frequency",
+      "control": "Combo",
+      "choice": {
+        "source": "ExistingCodeTable",
+        "cacheTable": "Operations.sTimeUnit"
+      }
+    },
+    {
+      "name": "PropertySale",
+      "control": "TextBox",
+      "idPrefix": "msk"
+    },
+    {
+      "name": "PropertyType",
+      "control": "Combo",
+      "choice": {
+        "source": "ExistingCodeTable",
+        "cacheTable": "Justice.uProperty"
+      }
+    },
+    {
+      "name": "AdminEndDate",
+      "control": "DateBox",
+      "idPrefix": "db"
+    }
+  ],
+  "codeTables": [
+    {
+      "name": "uInactvRsn",
+      "namespace": "CustomJustice",
+      "displayName": "Inactive Reason",
+      "description": "Inactive Reason",
+      "create": true,
+      "cacheTableId": 100119,
+      "rightId": 7619,
+      "rightGroupId": 4209,
+      "rightTypeId": 45,
+      "rightGroupDescription": "Maintain Inactive Reason",
+      "rightGroupHelpDescription": "The ability to Add, View, Modify and Obsolete Inactive Reason codes.",
+      "helpContext": "",
+      "codeMaintCategory": "CMDISP",
+      "menuTitle": "Inactive Reasons",
+      "menuGroupGuid": "a1aa6f7b-90bb-4024-82ca-14d29dd1a8f7",
+      "menuItemGuid": "c323cdf8-a862-4a8e-887a-786ec49626cc",
+      "includeIdInFileName": false
+    }
+  ],
+  "tokens": [
+    {
+      "word": "ILJAwardedTo",
+      "name": "IL Judgment - Awarded To",
+      "description": "The party, or parties, that are entered on the IL Judgment Component in the Awarded To field.",
+      "helpText": "The party, or parties, that are entered on the IL Judgment Component in the Awarded To field. If more than one party is selected in the Awarded To multi picker then the names will be separated with a comma and a space. <Name1>, <Name2>, <Name3>  Example: Jim Edwards, Sally Frank, Jill Templeton.",
+      "scriptParm": "2,sbxILAWDAwardedTo",
+      "tokenGuid": "8A8F007A-328E-4D36-9A2E-7CD3C7FC25A1",
+      "baseMask": "8193",
+      "tokenCats": "1055",
+      "mergeCats": "2,4,6",
+      "enabled": true,
+      "fieldNames": [
+        "AwardedTo"
+      ]
+    },
+    {
+      "word": "ILJAwardedAgainst",
+      "name": "IL Judgment - Awarded Against",
+      "description": "The party, or parties, that are entered on the IL Judgment Component in the Awarded Against field.",
+      "helpText": "The party, or parties, that are entered on the IL Judgment Component in the Awarded Against field on the IL Judgment Component. If more than one party is selected in the Awarded Against multi picker then the names will be separated with a comma and a space. <Name1>, <Name2>, <Name3>  Example: Jim Edwards, Sally Frank, Jill Templeton.",
+      "scriptParm": "2,sbxILAWDAwardedAgainst",
+      "tokenGuid": "5A457D67-45A6-4E1B-8A2A-9E6BCBE4D63C",
+      "baseMask": "8193",
+      "tokenCats": "1055",
+      "mergeCats": "2,4,6",
+      "enabled": true,
+      "fieldNames": [
+        "AwardedAgainst"
+      ]
+    },
+    {
+      "word": "ILJAmount",
+      "name": "IL Judgment - Amount",
+      "description": "Displays the amount that is entered on the IL Judgment Component in the Amount field on the IL Judgment Component.",
+      "helpText": "Displays the amount that is entered on the IL Judgment Component in the Amount field on the IL Judgment Component.",
+      "scriptParm": "1,mskILAWDAmount",
+      "tokenGuid": "D5004959-E32B-4668-B43E-F88E706317F2",
+      "baseMask": "8193",
+      "tokenCats": "1055",
+      "mergeCats": "2,4,6",
+      "enabled": true,
+      "fieldNames": [
+        "Amount"
+      ]
+    },
+    {
+      "word": "ILJAdditional",
+      "name": "IL Judgment - Additional",
+      "description": "Displays the text that is entered on the IL Judgment Component in the Additional field on the IL Judgment Component.",
+      "helpText": "Displays the text that is entered on the IL Judgment Component in the Additional field on the IL Judgment Component.",
+      "scriptParm": "0,txtILAWDAdditionals",
+      "tokenGuid": "AB787B07-7F89-4942-8AD0-0BB0F38D951A",
+      "baseMask": "8193",
+      "tokenCats": "1055",
+      "mergeCats": "2,4,6",
+      "enabled": true,
+      "fieldNames": [
+        "Additionals"
+      ]
+    },
+    {
+      "word": "ILJReleaseBook",
+      "name": "IL Judgment - Release Book",
+      "description": "Displays the text that is entered on the IL Judgment Component in the Release Book field on the IL Judgment Component.",
+      "helpText": "Displays the text that is entered on the IL Judgment Component in the Release Book field on the IL Judgment Component.",
+      "scriptParm": "0,mskILAWDReleaseBook",
+      "tokenGuid": "046BCBCB-0691-4034-AFB6-D775950A06E3",
+      "baseMask": "8193",
+      "tokenCats": "1055",
+      "mergeCats": "2,4,6",
+      "enabled": true,
+      "fieldNames": [
+        "ReleaseBook"
+      ]
+    },
+    {
+      "word": "ILJPage",
+      "name": "IL Judgment - Page",
+      "description": "Displays the text that is entered on the IL Judgment Component in the Page field on the IL Judgment Component.",
+      "helpText": "Displays the text that is entered on the IL Judgment Component in the Page field on the IL Judgment Component.",
+      "scriptParm": "0,mskILAWDPage",
+      "tokenGuid": "2A3E5585-604E-4A2C-9F98-50469056B98C",
+      "baseMask": "8193",
+      "tokenCats": "1055",
+      "mergeCats": "2,4,6",
+      "enabled": true,
+      "fieldNames": [
+        "Page"
+      ]
+    },
+    {
+      "word": "ILJDateVacated",
+      "name": "IL Judgment - Date Vacated",
+      "description": "Displays the date that is entered on the IL Judgment Component in the Date Vacated field on the IL Judgment Component.",
+      "helpText": "Displays the date that is entered on the IL Judgment Component in the Date Vacated field on the IL Judgment Component.",
+      "scriptParm": "0,dbILAWDDateVacated",
+      "tokenGuid": "C2F31699-D84F-47FD-9DE9-E482B3E0029D",
+      "baseMask": "8193",
+      "tokenCats": "1055",
+      "mergeCats": "2,4,6",
+      "enabled": true,
+      "fieldNames": [
+        "DateVacated"
+      ]
+    },
+    {
+      "word": "ILJDateReleased",
+      "name": "IL Judgment - Date Released",
+      "description": "Displays the date that is entered on the IL Judgment Component in the Date Released field on the IL Judgment Component.",
+      "helpText": "Displays the date that is entered on the IL Judgment Component in the Date Released field on the IL Judgment Component.",
+      "scriptParm": "0,dbILAWDDateReleased",
+      "tokenGuid": "A61FB891-DEAE-48FA-86D4-3D0EAF7793CE",
+      "baseMask": "8193",
+      "tokenCats": "1055",
+      "mergeCats": "2,4,6",
+      "enabled": true,
+      "fieldNames": [
+        "DateReleased"
+      ]
+    },
+    {
+      "word": "ILJEntered",
+      "name": "IL Judgment - Entered",
+      "description": "Displays the date that is entered on the IL Judgment Component in the Entered field on the IL Judgment Component.",
+      "helpText": "Displays the date that is entered on the IL Judgment Component in the Entered field on the IL Judgment Component.",
+      "scriptParm": "0,dbILAWDDateEntered",
+      "tokenGuid": "ADF424CB-98A2-4A39-9930-3853E3ADA33E",
+      "baseMask": "8193",
+      "tokenCats": "1055",
+      "mergeCats": "2,4,6",
+      "enabled": true,
+      "fieldNames": [
+        "DateEntered"
+      ]
+    },
+    {
+      "word": "ILJDocketed",
+      "name": "IL Judgment - Start Date",
+      "description": "Displays the date that is entered on the IL Judgment Component in the Start Date field on the IL Judgment Component.",
+      "helpText": "Displays the date that is entered on the IL Judgment Component in the Start Date field on the IL Judgment Component.",
+      "scriptParm": "0,dbILAWDDateDocketed",
+      "tokenGuid": "695AB23A-E113-4938-9DE9-20A28F4262AB",
+      "baseMask": "8193",
+      "tokenCats": "1055",
+      "mergeCats": "2,4,6",
+      "enabled": true,
+      "fieldNames": [
+        "DateDocketed"
+      ]
+    },
+    {
+      "word": "ILJExpires",
+      "name": "IL Judgment - Termination Date",
+      "description": "Displays the date that is entered on the IL Judgment Component in the Termination Date field on the IL Judgment Component.",
+      "helpText": "Displays the date that is entered on the IL Judgment Component in the Termination Date field on the IL Judgment Component.",
+      "scriptParm": "0,dbILAWDDateExpires",
+      "tokenGuid": "9F0570B6-7CD5-4EC3-BA08-7B02BA4ABAB3",
+      "baseMask": "8193",
+      "tokenCats": "1055",
+      "mergeCats": "2,4,6",
+      "enabled": true,
+      "fieldNames": [
+        "DateExpires"
+      ]
+    },
+    {
+      "word": "ILJInactive",
+      "name": "IL Judgment - Inactive",
+      "description": "Displays the date that is entered on the IL Judgment Component in the Inactive field on the IL Judgment Component.",
+      "helpText": "Displays the date that is entered on the IL Judgment Component in the Inactive field on the IL Judgment Component.",
+      "scriptParm": "0,dbILAWDDateInactive",
+      "tokenGuid": "BCC23473-EC50-4DEF-998A-63924C0B3127",
+      "baseMask": "8193",
+      "tokenCats": "1055",
+      "mergeCats": "2,4,6",
+      "enabled": true,
+      "fieldNames": [
+        "DateInactive"
+      ]
+    },
+    {
+      "word": "ILJReason",
+      "name": "IL Judgment - Reason",
+      "description": "Displays the reason that is entered on the IL Judgment Component in the Reason field on the IL Judgment Component.",
+      "helpText": "Displays the reason that is entered on the IL Judgment Component in the Reason field on the IL Judgment Component.",
+      "scriptParm": "4,cboILAWDInactiveReason",
+      "tokenGuid": "7BF0AA84-FEDF-4FFA-A6E7-AFBC3F0056B2",
+      "baseMask": "8193",
+      "tokenCats": "1055",
+      "mergeCats": "2,4,6",
+      "enabled": true,
+      "fieldNames": [
+        "InactiveReason"
+      ]
+    },
+    {
+      "word": "ILJSupportType",
+      "name": "IL Judgment - Support Type",
+      "description": "Displays the support type that is entered on the IL Judgment Component in the Support Type field on the IL Judgment Component.",
+      "helpText": "Displays the support type that is entered on the IL Judgment Component in the Support Type field on the IL Judgment Component.",
+      "scriptParm": "5,cboILAWDSupportType",
+      "tokenGuid": "925D58DB-4C53-4A9E-B67F-755F2DD294BE",
+      "baseMask": "8193",
+      "tokenCats": "1055",
+      "mergeCats": "2,4,6",
+      "enabled": true,
+      "fieldNames": [
+        "SupportType"
+      ]
+    },
+    {
+      "word": "ILJFrequency",
+      "name": "IL Judgment - Frequency",
+      "description": "Displays the frequency that is entered on the IL Judgment Component in the Frequency field on the IL Judgment Component.",
+      "helpText": "Displays the frequency that is entered on the IL Judgment Component in the Frequency field on the IL Judgment Component.",
+      "scriptParm": "6,cboILAWDFrequency",
+      "tokenGuid": "92071BE1-0A3F-41F9-98C8-CC7C74C0EB20",
+      "baseMask": "8193",
+      "tokenCats": "1055",
+      "mergeCats": "2,4,6",
+      "enabled": true,
+      "fieldNames": [
+        "Frequency"
+      ]
+    },
+    {
+      "word": "ILJPropertySale",
+      "name": "IL Judgment - Property Sale",
+      "description": "Displays the text that is entered on the IL Judgment Component in the Property Sale field on the IL Judgment Component.",
+      "helpText": "Displays the text that is entered on the IL Judgment Component in the Property Sale field on the IL Judgment Component.",
+      "scriptParm": "0,mskILAWDPropertySale",
+      "tokenGuid": "5D0089FA-12D5-4B78-9ED3-A2AD07F22130",
+      "baseMask": "8193",
+      "tokenCats": "1055",
+      "mergeCats": "2,4,6",
+      "enabled": true,
+      "fieldNames": [
+        "PropertySale"
+      ]
+    },
+    {
+      "word": "ILJPropertyType",
+      "name": "IL Judgment - Property Type",
+      "description": "Displays the property type that is entered on the IL Judgment Component in the Property Type field on the IL Judgment Component.",
+      "helpText": "Displays the property type that is entered on the IL Judgment Component in the Property Type field on the IL Judgment Component.",
+      "scriptParm": "3,cboILAWDPropertyType",
+      "tokenGuid": "1D55F167-B082-434A-BC9A-BEDF36CB88A9",
+      "baseMask": "8193",
+      "tokenCats": "1055",
+      "mergeCats": "2,4,6",
+      "enabled": true,
+      "fieldNames": [
+        "PropertyType"
+      ]
+    }
+  ],
+  "tokenScript": {
+    "guid": "B4547FB7-66F1-4E3B-A207-B65B6266AD7B",
+    "shortDescription": "IL Civil Form Tokens Script",
+    "description": "Renders the values for the IL Civil Form Tokens"
+  },
+  "menu": {
+    "componentsRootGuid": "f5b0553e-72f2-45e2-a970-c7316a2950ba",
+    "stateGroup": {
+      "title": "Illinois",
+      "guid": "76c9c8f3-7a77-422b-91c7-20fb8e523a10"
+    },
+    "componentGroup": {
+      "title": "Civil",
+      "guid": "a1aa6f7b-90bb-4024-82ca-14d29dd1a8f7"
+    },
+    "links": [
+      {
+        "title": "Property Types",
+        "guid": "78f35281-4097-4e86-b418-383f32bf7c29",
+        "itemGuid": "11baeb88-1ac0-4ece-a551-d8c844b1663a"
+      },
+      {
+        "title": "Support Types",
+        "guid": "bab3b5ce-4e72-4327-bf2d-f6be0485406b",
+        "itemGuid": "01378c8d-23bf-435b-8bf6-7a6d697f7ad7"
+      }
+    ]
+  },
+  "output": {
+    "files": [
+      "AppPackage",
+      "DbPackage",
+      "RoleWarningPre",
+      "PublicAccessPackage",
+      "PublishBat",
+      "CodeTableXml"
+    ],
+    "destinationPath": "out"
+  }
+}

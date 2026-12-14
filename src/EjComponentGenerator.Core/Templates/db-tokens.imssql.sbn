@@ -1,0 +1,5 @@
+  <!--Token definitions-->
+{{ for token in tokens }}  <atlas:token id="{{ token.guid }}" word="{{ token.word }}" name="{{ token.name }}" desc="{{ token.desc }}" clientscriptid="{{ script_guid }}" basemask="{{ token.base_mask }}" scriptparm="{{ token.script_parm }}" tokencats="{{ token.token_cats }}" mergecats="{{ token.merge_cats }}">
+    <helptext>{{ token.help_text }}</helptext>
+  </atlas:token>
+{{ end }}

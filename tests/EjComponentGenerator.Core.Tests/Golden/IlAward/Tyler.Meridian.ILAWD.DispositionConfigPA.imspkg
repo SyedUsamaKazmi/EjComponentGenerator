@@ -1,0 +1,5 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package name="Tyler.Meridian.ILAWD.DispositionConfig-PA" version="1.0.0.0" priority="32000" xmlns:com="com" xmlns:gac="gac" xmlns:iis="iis" xmlns:atlas="atlas" roles="APP;INT;SCH;JOB;MSG;DPA;WF">
+  <!--Web files-->
+  <asset source="XML\IL_MonetaryAwardPA.xsl" target="\CustomExtensions\Webs\PublicAccess\Dispositions\XSL\IL_MonetaryAwardPA.xsl" name="IL_MonetaryAwardPA.xsl" version="1.0.0.0" />
+</package>

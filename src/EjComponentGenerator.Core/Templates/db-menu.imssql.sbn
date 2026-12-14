@@ -1,0 +1,26 @@
+
+  <!--  BEGIN 2016 AUTOMATED MENU CONVERSION UPDATES  -->
+
+  <!--  Configure / Dispositions / Codes / Components / {{ state_title }}  -->
+
+  <unity:MenuGroup title="{{ state_title }}" id="{{ state_guid }}" group-id="{{ root_guid }}" xmlns:unity="unity" />
+
+  <!--  Configure / Dispositions / Codes / Components / {{ state_title }} / {{ group_title }}  -->
+
+  <unity:MenuGroup title="{{ group_title }}" id="{{ group_guid }}" group-id="{{ state_guid }}" xmlns:unity="unity" />
+
+{{ for item in items }}  <!--  Configure / Dispositions / Codes / Components / {{ state_title }} / {{ group_title }} / {{ item.title }}  -->
+
+  <unity:MenuItem title="{{ item.title }}" id="{{ item.guid }}" type="CodeEditor" description="{{ item.description }}" group-id="{{ group_guid }}" xmlns:unity="unity">
+    <Product id="2" active-document-name="CaseManager" custom-query-string="false" display-node-picker="true" right-check-type="ANY">
+      <Right id="{{ item.right_id }}" />
+      <Parameter name="Namespace" value="{{ item.namespace }}" />
+      <Parameter name="CacheTableID" value="{{ item.cache_table_id }}" />
+    </Product>
+  </unity:MenuItem>
+
+{{ end }}{{ for link in links }}  <!--  Configure / Dispositions / Codes / Components / {{ state_title }} / {{ group_title }} / {{ link.title }}  -->
+
+  <unity:MenuLink id="{{ link.guid }}" item-id="{{ link.item_guid }}" group-id="{{ group_guid }}" xmlns:unity="unity" />
+
+{{ end }}

@@ -1,0 +1,69 @@
+<tyl:screen xmlns:tyl="http://www.tsgweb.com">
+
+  <tyl:section id="{{ code }}" name="{{ code }}">
+    <script language="VBScript" src="{{ script_source }}"></script>
+{{- if has_party_picker }}
+    <script language="VBScript" src="/CaseManagement/Parties/Scripts/PartyPicker.vbs"></script>
+    <script language="VBScript" src="/Party/Scripts/PartySearchModal.vbs"></script>
+{{- end }}
+{{- for section in sections }}
+
+    <table cellSpacing="0" cellPadding="0" style="width:100%;table-layout:fixed;padding-bottom:10px" border="0">
+      <col style="width:140px;text-align:right" />
+      <col style="width:*;text-align:left" />
+{{- if section.has_title }}
+      <tr class="ssListHeader" style="height:20px">
+        <td class="ssListTitle" colspan="2" style="text-align:left">{{ section.title }}</td>
+      </tr>
+{{- end }}
+{{- for row in section.rows }}
+{{- if row.kind == "checkbox" }}
+      <tr style="padding-top:2px">
+        <td colspan="2" style="padding-left:5px">
+          <input type="checkbox" class="WithLabel" {{ row.attributes }} />
+          <label for="{{ row.id }}" class="ssLabel">{{ row.label }}</label>
+        </td>
+      </tr>
+{{- else if row.kind == "radio" }}
+      <tr style="padding-top:2px">
+        <td colspan="2" style="padding-left:5px">
+          <input type="radio" class="ssRadio WithLabel" {{ row.attributes }} />
+          <label for="{{ row.id }}" class="ssLabel">{{ row.label }}</label>
+        </td>
+      </tr>
+{{- else }}
+      <tr style="padding-top:2px">
+        <td class="ssLabel">{{ row.label }}</td>
+        <td>
+{{- if row.kind == "textbox" }}
+          <tyl:textbox {{ row.attributes }} />
+{{- else if row.kind == "maskededit" }}
+          <tyl:maskededit {{ row.attributes }} />
+{{- else if row.kind == "datebox" }}
+          <tyl:datebox {{ row.attributes }} />
+{{- else if row.kind == "party" }}
+          <tyl:sandbox {{ row.attributes }}></tyl:sandbox>
+{{- else if row.kind == "duration" }}
+{{- for part in row.parts }}
+          <tyl:maskededit {{ part.attributes }} />
+{{- end }}
+{{- else if row.kind == "choice" }}
+          <{{ row.choice_element }} {{ row.attributes }}>
+{{- for option in row.options }}
+            <tyl:option value="{{ option.value }}" code="{{ option.code }}" descr="{{ option.description }}" />
+{{- end }}
+{{- if row.cache_table != "" }}
+            <tyl:cachefilter Namespace="{{ row.cache_namespace }}" Tablename="{{ row.cache_table }}" />
+{{- end }}
+          </{{ row.choice_element }}>
+{{- end }}
+        </td>
+      </tr>
+{{- end }}
+{{- end }}
+    </table>
+{{- end }}
+
+  </tyl:section>
+
+</tyl:screen>

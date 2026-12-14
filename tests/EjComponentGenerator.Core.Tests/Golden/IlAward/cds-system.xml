@@ -1,0 +1,38 @@
+<!--' The order of the columns in the expression attribute of a Tag element must match the order in which they are specified in the CacheSegment element. -->
+<!-- *** All non-standard cache file definitions must specify in the CacheSement element all fields that must be returned. *** -->
+<!-- *** Each cachefile attribute must have a unique GUID.                                                                 *** -->
+<!-- *** All key fields in a CacheSegment node must have a (key) attribute.                                                *** -->
+
+<ROOT name="CustomJustice" database="Justice">
+  <StandardCode>
+    <CacheBody>
+      <CacheSegment type="CodeData">
+        <Field name="CodeID"     size="10" key="true" />
+        <Field name="Revision"   size="10" />
+        <Field name="Code"       size="20" />
+        <Field name="Desc"       size="100" />
+        <Field name="RootNode"   size="10" />
+        <Field name="EffDate"    size="10" />
+        <Field name="ObsDate"    size="10" />
+        <Field name="UserCreate" size="10" />
+        <Field name="TSCreate"   size="23" />
+        <Field name="UserChange" size="10" />
+        <Field name="TSChange"   size="23" />
+        <Tag name="PK_T"    expression="UPPER(CodeID)" key="true" />
+        <Tag name="QUERY_T" expression="UPPER(Code+RootNode)" />
+      </CacheSegment>
+
+      <CacheSegment type="NodeData">
+        <Field name="CodeID"     size="10" key="true" />
+        <Field name="NodeID"     size="10" key="true" />
+        <Field name="Hidden"     size="1" />
+        <Field name="UserCreate" size="10" />
+        <Field name="TSCreate"   size="23" />
+        <Field name="UserChange" size="10" />
+        <Field name="TSChange"   size="23" />
+        <Tag name="PK_T"     expression="UPPER(CodeID+NodeID)" key="true" />
+        <Tag name="CODEID_T" expression="UPPER(CodeID)" />
+      </CacheSegment>
+    </CacheBody>
+  </StandardCode>
+</ROOT>

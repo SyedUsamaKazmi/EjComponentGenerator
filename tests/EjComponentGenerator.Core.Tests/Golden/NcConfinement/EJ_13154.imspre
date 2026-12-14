@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<package name="EJ_13154" version="1.0" xmlns:atlas="atlas">
+  <atlas:odyver maximum="2025.0">
+    <error code="-1" text="This package cannot be installed on environments running Odyssey versions prior to 2025.1.0." />
+  </atlas:odyver>
+</package>

@@ -1,0 +1,11 @@
+<!-- *** All non-standard cache file definitions must specify in the CacheSement element all fields that must be returned. *** -->
+<!-- *** All key fields in a CacheSegment node must have a (key) attribute.                                                *** -->
+
+<{{ name }} cachetableid="{{ cache_table_id }}" root-unit-type="0">
+  <LoadProc name="dbo.x_uCodeSelCacheTableRevNoCat" database="Justice"/>
+  <CacheBody>
+    <CacheSegment type="CodeData" name="{{ name }}"/>
+    <CacheSegment type="NodeData" name="{{ name }}"/>
+  </CacheBody>
+  <CodeTableConfig rightid="{{ right_id }}" startnodeid="2" codemaintcatkey="{{ category }}" display-name="{{ display_name }}" description="{{ description }}" HelpContext="{{ help_context }}" />
+</{{ name }}>

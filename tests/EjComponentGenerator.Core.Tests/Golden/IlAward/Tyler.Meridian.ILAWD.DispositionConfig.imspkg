@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package name="Tyler.Meridian.ILAWD.DispositionConfig-APP" version="1.0.0.0" priority="32000" xmlns:com="com" xmlns:gac="gac" xmlns:iis="iis" xmlns:atlas="atlas">
+
+  <!--Site configuration-->
+  <asset source="UserCodes\cds-system.xml" target="\CustomExtensions\Binary\Site Configuration\CaseManagement\CacheDefinitions\CustomJustice\cds-system.xml" name="Tyler.Meridian.ILAWD.DispositionConfig.cds-system" version="1.0.0.0" />
+  <atlas:dirfixup>
+    <asset source="UserCodes\uInactvRsn.xml" target="\CustomExtensions\Binary\Site Configuration\CaseManagement\CacheDefinitions\CustomJustice\uInactvRsn.xml" name="uInactvRsn" version="1.0.0.0" />
+  </atlas:dirfixup>
+  
+  <!--Configurable Integration Publishing configuration-->
+  <atlas:cipconfig>
+    <asset source="XML\IL_MonetaryAwardComponent.xsl" target="\CustomExtensions\Binary\Site Configuration\CaseManagement\Integrations\OutgoingTransforms\IL_MonetaryAwardComponent.xsl" name="ILAWD.xsl" version="1.0.0.0" />
+  </atlas:cipconfig>
+  <!--Web files-->
+  <asset source="ScreenBuilder\IL_MonetaryAward.xml" target="\CustomExtensions\Webs\Dispositions\ScreenBuilder\Components\IL\Judgment\IL_MonetaryAward.xml" name="IL_MonetaryAward" version="1.0.0.0" />
+  <asset source="Scripts\IL_MonetaryAward.vbs" target="\CustomExtensions\Webs\Dispositions\Scripts\Components\IL\Judgment\IL_MonetaryAward.vbs" name="IL_MonetaryAward.vbs" version="1.0.0.0" />
+  <asset source="XML\IL_MonetaryAward.xsl" target="\CustomExtensions\Webs\Dispositions\XSL\IL_MonetaryAward.xsl" name="IL_MonetaryAward.xsl" version="1.0.0.0" />  
+</package>

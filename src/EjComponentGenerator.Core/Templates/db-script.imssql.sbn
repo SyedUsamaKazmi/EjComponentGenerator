@@ -1,0 +1,4 @@
+  <!--Script definitions-->
+  <atlas:script id="{{ guid }}" type="CS" shortdesc="{{ short_desc }}" desc="{{ desc }}">
+    <asset source="{{ asset_name }}.vbs" copy="false" name="{{ asset_name }}" version="1.0.0.0" />
+  </atlas:script>
