@@ -12,16 +12,24 @@ Newest first. Update at the end of every session: what was done, why, what is ne
 - `Generation/Generators/Screen/`: `ScreenModel` (rows, sections, options, duration parts) and `ScreenModelBuilder` (the one place that sets screen attribute order and default widths). 19 tests.
 - `ScreenXmlGenerator` + `Templates/screen.xml.sbn`: `Screenbuilder/{FileStem}.xml`, UTF-8 without BOM, CRLF, 2-space nesting, one table per section. Handles text box, masked edit, date box, combo (fixed list or code table), multipicker, checkbox, radio, party picker, duration group. Registered in `GeneratorSet`. Locked by a fixture, `Golden/Generated/screen-sample.xml` (this fixture is the tool's own reviewed output, not a copy of a real file).
 - Compared every H5 file with its non-H5 counterpart in four references; findings in `COMPONENT-ANATOMY.md` ("H5 files versus the files outside H5/").
-- 229 tests pass.
+- `VbsText` (escaping for generated VBS), `Generators/Vbs/ScreenScriptModel` + builder, `ScreenScriptGenerator` + `Templates/screen-script.vbs.sbn`: `Scripts/{FileStem}.vbs` with `OnLoad_<CODE>`, `ValidateComponent_<CODE>` (starts True, ANDs each required control), party picker handlers and shared party helpers (only when a party picker exists), and one empty function per rule hook. UTF-8 no BOM, CRLF. Registered in `GeneratorSet`. Fixture `Golden/Generated/screen-script-sample.vbs`.
+- 249 tests pass.
 
 **Noticed, not fixed**
 - Combo `CacheFilter` (`ChoiceOptions.CacheFilter`) is not emitted on the screen; the attribute name is not known yet.
-- Radio buttons get no click hook yet (the VBS generator will decide).
-- The party picker's click handler `OnClick_<id>` is referenced by the screen; the VBS generator must define it.
+- Radio buttons and checkboxes get no click hook in the VBS (no reference behaviour is modelled yet).
+- The VBS and screen XML are always UTF-8 without BOM; `OutputSpec.Encoding` is not used by any generator yet, and IL Criminal's VBS is Windows-1252.
 - Old note "most files are UTF-8 with BOM" is wrong for the screen XML, DispTab XSL and VBS samples (no BOM). Check encoding per file type.
 
+
+**Paused here (2026-12-14), resume with the display XSL**
+- State: build green, 249 tests pass, nothing half done. Repo moved to `...\GitHub\EjComponentGenerator\EjComponentGenerator` (git, no commits yet; the owner commits).
+- Generated so far: packaging and registration files (byte-exact against IL Award), screen XML, screen VBS.
+- Next step, small and on its own: display XSL (`Output.Files` entry `DisplayXsl`). Follow the same pattern as the screen generators: model + builder with tests, then template + generator + fixture, then register in `GeneratorSet`. Reference for the shape: `XML/IL_MonetaryAward.xsl` and `CAJudgmentComponent.DispTab.xsl` (template match is `CompInst[@DispCompTypeCode = '<CODE>']/CompVals`, values read from `CompVal[@FieldName='<id>']`). Field ids and option lists must come from the same model as the screen (DECISIONS: one owner per value).
+- Then: IXML XSL, Public Access XSL, token script VBS, collections, H5, Web UI.
+- Open owner questions: is `Tyler.VbsToJs.exe` available (DECISIONS #12)? Are the `Golden/` fixtures (real Tyler files) allowed in the repo the owner commits to?
 **Next**
-1. Screen VBS skeleton (OnLoad, ValidateComponent with correct And logic, party click handlers, hooks).
+1. (done) Screen VBS skeleton.
 2. Display XSL, IXML XSL, Public Access XSL, token script VBS.
 3. Collections (class, modal, XSL, SQL, providers, registration).
 4. H5 twins (needs the second template set or the VbsToJs tool; see DECISIONS #12, #19).

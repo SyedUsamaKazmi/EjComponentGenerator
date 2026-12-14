@@ -21,6 +21,7 @@ public static class GeneratorSet
         new CodeTableXmlGenerator(renderer),
         new CdsSystemGenerator(renderer),
         new ScreenXmlGenerator(renderer),
+        new ScreenScriptGenerator(renderer),
     ];
 
     public static SpecValidator Validator() => new(
